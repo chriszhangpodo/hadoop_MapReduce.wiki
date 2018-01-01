@@ -9,13 +9,14 @@ group by playername
 
 Seems easy, but in Map-reduce, how to do it? let's write down some ideas:
 
-1 The key is still playername;
-2 for map() method, for the new_value, we need to generate something like: <kick_score,key_avg>
-3 the output of the map() will be like: {K:playername, V:<kick_score,key_avg>}
-4 we need to let the Mapper class could recognize a new class format, which will contain two fields like: class(field1,field2).
-5 So we need to re-write the writable class to make it suitable for the Mapper and Reducer.
-6 For each key in reduce(), we just need to sum the kick_score and the key_avg and store them in new writable class
-7 The reduce() will output the same key but new writable class 
+1 The key is still playername;  
+2 for map() method, for the new_value, we need to generate something like: <kick_score,key_avg>  
+3 the output of the map() will be like: {K:playername, V:<kick_score,key_avg>}  
+4 we need to let the Mapper class could recognize a new class format, which will contain two fields like: 
+ class(field1,field2).  
+5 So we need to re-write the writable class to make it suitable for the Mapper and Reducer.    
+6 For each key in reduce(), we just need to sum the kick_score and the key_avg and store them in new writable class  
+7 The reduce() will output the same key but new writable class   
 
 At here, we will understand, why the input for Mapper is always containing a Longwritable / Intwritable / Nullwritable...
 That is because hadoop provide us some re-defined writable class for us to use
